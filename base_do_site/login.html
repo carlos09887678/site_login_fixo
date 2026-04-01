@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Shop Pet Brasil</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="brand-box">
+        <div class="brand-icon">🐾</div>
+        <h1>Shop Pet Brasil</h1>
+        <p>Entre na sua conta para acessar a loja</p>
+      </div>
+
+      <form id="myForm">
+        <div class="input-group">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="carlos@gmail.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="123456" required minlength="6">
+        </div>
+
+        <div class="input-group">
+          <button type="submit">Entrar</button>
+        </div>
+
+        <p class="message success" id="successMsg" style="display: none;">
+          ✅ Login realizado com sucesso!
+        </p>
+
+        <p class="message error" id="errorMsg" style="display: none;">
+          ❌ E-mail ou senha incorretos.
+        </p>
+
+      </form>
+
+      <p class="switch-text">
+        Ainda não tem cadastro? <a href="index.html">Fazer cadastro</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('myForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const senha = document.getElementById('senha').value.trim();
+
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('errorMsg').style.display = 'none';
+
+      try {
+        const resposta = await fetch('/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, senha })
+        });
+
+        const dados = await resposta.json();
+
+        if (dados.sucesso) {
+          document.getElementById('successMsg').style.display = 'block';
+          localStorage.setItem('nomeUsuario', dados.nome);
+
+          setTimeout(() => {
+            window.location.href = 'painel.html';
+          }, 800);
+        } else {
+          document.getElementById('errorMsg').style.display = 'block';
+        }
+      } catch (erro) {
+        alert('Erro ao conectar com o servidor.');
+        console.error(erro);
+      }
+    });
+  </script>
+</body>
+</html>

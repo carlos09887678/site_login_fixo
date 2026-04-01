@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Pet Brasil</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="logo">🐾 Shop Pet Brasil</div>
+
+    <nav class="menu">
+      <a href="#">Início</a>
+      <a href="#">Produtos</a>
+      <a href="#">Promoções</a>
+      <a href="#">Contato</a>
+    </nav>
+
+    <div class="cliente-box">
+      <img src="img/cliente.jpg" alt="Foto do cliente" class="foto-cliente">
+      <div>
+        <p>Cliente</p>
+        <strong id="nomeCliente">Carlos</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <section class="banner">
+      <h1>Bem-vindo ao Shop Pet Brasil</h1>
+      <p>Os melhores produtos para o seu pet em um só lugar.</p>
+    </section>
+
+    <section class="produtos">
+      <h2>Produtos em destaque</h2>
+
+      <div class="cards">
+        <div class="card">
+          <img src="img/racao.jpg" alt="Ração Premium">
+          <h3>Ração Premium</h3>
+          <p>Nutrição completa para cães.</p>
+          <button>Ver produto</button>
+        </div>
+
+        <div class="card">
+          <img src="img/brinquedo.jpg" alt="Brinquedo Pet">
+          <h3>Brinquedo Pet</h3>
+          <p>Diversão garantida para seu amigo.</p>
+          <button>Ver produto</button>
+        </div>
+
+        <div class="card">
+          <img src="img/shampoo.jpg" alt="Shampoo Pet">
+          <h3>Shampoo Pet</h3>
+          <p>Higiene e cuidado para o seu pet.</p>
+          <button>Ver produto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const nome = localStorage.getItem('nomeUsuario');
+    if (nome) {
+      document.getElementById('nomeCliente').textContent = nome;
+    }
+  </script>
+</body>
+</html>
